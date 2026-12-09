@@ -23,8 +23,14 @@ assets, no network, fully deterministic (seed 7394).
 - `keyframes.jpg` — the sheet of 8 stills, made from `video.mp4` with the
   kit's exact ffmpeg/ffprobe commands.
 - `generate_video.py` — the program that made the video (run on my machine).
-- `main.py` — the program make.fun runs: copies `keyframes.jpg` to
-  `/output/entry.png` and prints that path.
+- `main.py` — the program make.fun runs (the graded entrypoint, stdlib
+  only): copies `keyframes.jpg` to `$MAKEFUN_OUTPUT_DIR/entry.png` and
+  prints that path. That `entry.png` — the 8-still sheet — is what the
+  grader scores. `video.mp4` is the committed source the sheet was cut
+  from, not regenerated at grade time: rendering it needs numpy/PIL +
+  ffmpeg and 1,152 frames, so regenerating inside `main.py` would be
+  slow, fragile, and non-stdlib. Do not "fix" `main.py` to re-render
+  the video.
 
 **Reproduce**
 
